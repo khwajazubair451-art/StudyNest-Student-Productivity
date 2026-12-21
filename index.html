@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyNest is a student productivity hub for study sessions, assignments, resources and better study habits.">
+  <meta name="theme-color" content="#f8fbff">
+  <title>StudyNest — Student Productivity Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#home" aria-label="StudyNest home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Study<span class="brand-accent">Nest</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <nav id="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#planner">Planner</a>
+        <a class="nav-link" href="#assignments">Assignments</a>
+        <a class="nav-link" href="#resources">Resources</a>
+        <a class="nav-link" href="#tips">Tips</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <a class="button button-small nav-cta" href="#planner">Plan your day <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> YOUR STUDY SPACE</div>
+          <h1 id="hero-title">A little more focus.<br>A lot more <span>progress.</span></h1>
+          <p>Make university life feel a little easier. Organize study sessions, stay on top of deadlines, and find the right resources — all in one place.</p>
+          <div class="hero-actions">
+            <a class="button" href="#planner">Start planning <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#assignments">View assignments</a>
+          </div>
+          <div class="hero-note"><span class="check-dot">✓</span> No sign-up required. Your study data stays in this browser.</div>
+        </div>
+        <aside class="overview" aria-label="Study overview">
+          <div class="overview-top">
+            <div><span class="overview-kicker">YOUR DASHBOARD</span><h2>Study overview</h2></div>
+            <span class="date-chip" id="today-label"></span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><span class="metric-icon">▦</span><strong id="study-count">0</strong><span>Upcoming sessions</span></div>
+            <div class="metric"><span class="metric-icon violet">✓</span><strong id="pending-count">0</strong><span>Active assignments</span></div>
+          </div>
+          <div class="progress-card">
+            <div class="progress-top"><span>Assignment progress</span><strong id="progress-label">0%</strong></div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Assignment completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+            <p id="progress-detail">No assignments yet</p>
+          </div>
+          <div class="next-card">
+            <span class="next-icon" aria-hidden="true">↗</span>
+            <div><small>NEXT UP</small><strong id="next-title">Add a study session</strong><span id="next-detail">Your schedule starts here.</span></div>
+            <a href="#planner" aria-label="Open study planner">→</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section planner-section" id="planner" aria-labelledby="planner-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">STUDY PLANNER</div><h2 id="planner-title">Make time for what matters.</h2><p>Build a study schedule that fits your day.</p></div>
+          <button class="button" id="add-session" type="button">+ Add session</button>
+        </div>
+        <div class="planner-grid">
+          <article class="panel schedule-panel">
+            <div class="panel-top"><div><h3>My study schedule</h3><p id="schedule-summary">Your planned sessions, ordered by date.</p><p class="sample-note" id="sample-note" hidden>Example sessions and assignments are editable.</p></div><select id="session-filter" aria-label="Filter study sessions"><option value="all">All sessions</option><option value="upcoming">Upcoming</option><option value="done">Completed</option></select></div>
+            <div id="session-list" class="session-list"></div>
+          </article>
+          <aside class="panel focus-panel">
+            <div class="focus-icon" aria-hidden="true">◷</div>
+            <h3>Focus timer</h3>
+            <p>Give one task your full attention, then take a break.</p>
+            <div class="timer-options" aria-label="Timer duration">
+              <button type="button" class="timer-option selected" data-minutes="25" aria-pressed="true">25 min</button>
+              <button type="button" class="timer-option" data-minutes="50" aria-pressed="false">50 min</button>
+              <button type="button" class="timer-option" data-minutes="5" aria-pressed="false">5 min break</button>
+            </div>
+            <div id="timer" class="timer-display" role="timer" aria-label="Time remaining">25:00</div>
+            <div class="timer-actions"><button id="timer-start" class="button" type="button">Start focus</button><button id="timer-reset" class="button button-outline" type="button">Reset</button></div>
+            <p id="timer-status" role="status" class="timer-status">Ready when you are.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section assignment-section" id="assignments" aria-labelledby="assignment-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">ASSIGNMENTS</div><h2 id="assignment-title">Stay ahead of deadlines.</h2><p>Track your coursework, priorities, and completed tasks.</p></div>
+          <button class="button" id="add-assignment" type="button">+ Add assignment</button>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-buttons" aria-label="Filter assignments">
+            <button class="filter-button selected" type="button" data-filter="all" aria-pressed="true">All tasks</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Completed</button>
+          </div>
+          <div id="assignment-count" class="muted" aria-live="polite"></div>
+        </div>
+        <div class="assignment-grid" id="assignment-list"></div>
+      </div>
+    </section>
+
+    <section class="section resources-section" id="resources" aria-labelledby="resources-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">LEARNING RESOURCES</div><h2 id="resources-title">Learn beyond the classroom.</h2><p>Explore helpful platforms for your next question, project, or exam.</p></div>
+        </div>
+        <div class="resources-tools">
+          <div class="filter-buttons" id="resource-filters" aria-label="Filter learning resources">
+            <button class="filter-button selected" type="button" data-category="all" aria-pressed="true">All resources</button>
+            <button class="filter-button" type="button" data-category="study" aria-pressed="false">Study</button>
+            <button class="filter-button" type="button" data-category="coding" aria-pressed="false">Coding</button>
+            <button class="filter-button" type="button" data-category="research" aria-pressed="false">Research</button>
+          </div>
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="resource-search" type="search" placeholder="Search resources..." aria-label="Search resources"></label>
+        </div>
+        <div id="resource-list" class="resource-grid"></div>
+      </div>
+    </section>
+
+    <section class="section tips-section" id="tips" aria-labelledby="tips-title">
+      <div class="container tips-layout">
+        <div class="tips-intro"><div class="eyebrow">PRODUCTIVITY TIPS</div><h2 id="tips-title">Small habits.<br>Big difference.</h2><p>Try a few simple techniques to make study time more intentional.</p><a href="#planner" class="button button-outline">Try a focus session <span aria-hidden="true">→</span></a></div>
+        <div class="tips-list">
+          <details class="tip" open><summary><span class="tip-icon">01</span><span>Use focused study blocks</span><span class="tip-chevron" aria-hidden="true">+</span></summary><p>Set a timer for 25 minutes, work on one task without notifications, then take a short break. Treat each block as a manageable goal.</p></details>
+          <details class="tip"><summary><span class="tip-icon">02</span><span>Prioritize your top three tasks</span><span class="tip-chevron" aria-hidden="true">+</span></summary><p>At the start of the day, identify the three most important activities. Consider approaching the most urgent or demanding task first.</p></details>
+          <details class="tip"><summary><span class="tip-icon">03</span><span>Practice active recall</span><span class="tip-chevron" aria-hidden="true">+</span></summary><p>After reviewing a topic, close your notes and explain it in your own words. Make flashcards or answer practice questions to identify gaps.</p></details>
+          <details class="tip"><summary><span class="tip-icon">04</span><span>Review your week</span><span class="tip-chevron" aria-hidden="true">+</span></summary><p>Spend a few minutes checking completed tasks, updating deadlines and planning your next week. Adjust your schedule as your workload changes.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy"><div class="eyebrow">CONTACT</div><h2 id="contact-title">Let's hear your ideas.</h2><p>Have a suggestion for making StudyNest better? Prepare a feedback message below.</p><div class="contact-note"><strong>About this form</strong><p>StudyNest is a static university project. Your message is prepared on your device and can be downloaded for sharing. The form does not send emails or transmit data.</p></div></div>
+        <form class="panel contact-form" id="contact-form">
+          <div class="form-row"><label>Your name<input name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Name"></label><label>Email address<input name="email" type="email" autocomplete="email" maxlength="150" required placeholder="you@example.com"></label></div>
+          <label>Message<textarea name="message" rows="4" maxlength="1500" required placeholder="Share your feedback or suggestion..."></textarea></label>
+          <button class="button" type="submit">Download feedback draft <span aria-hidden="true">↓</span></button>
+          <p id="contact-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-content"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Study<span class="brand-accent">Nest</span></span></a><p>Student Productivity Hub · A university web development project.</p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+
+  <dialog id="session-dialog" class="editor-dialog" aria-labelledby="session-dialog-title">
+    <form id="session-form" class="dialog-form">
+      <div class="dialog-header"><div><h2 id="session-dialog-title">Add study session</h2><p>Make space for your next study goal.</p></div><button class="icon-button" type="button" data-close="session-dialog" aria-label="Close study session form">×</button></div>
+      <input type="hidden" name="id">
+      <label>Session title<input name="title" required maxlength="90" placeholder="e.g. Review lecture notes"></label>
+      <label>Subject<input name="subject" required maxlength="60" placeholder="e.g. Computer Science"></label>
+      <div class="form-row"><label>Date<input name="date" type="date" required></label><label>Start time<input name="time" type="time" required></label></div>
+      <label>Duration<select name="duration"><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="50">50 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></label>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close="session-dialog">Cancel</button><button class="button" type="submit">Save session</button></div>
+    </form>
+  </dialog>
+  <dialog id="assignment-dialog" class="editor-dialog" aria-labelledby="assignment-dialog-title">
+    <form id="assignment-form" class="dialog-form">
+      <div class="dialog-header"><div><h2 id="assignment-dialog-title">Add assignment</h2><p>Keep your coursework organized.</p></div><button class="icon-button" type="button" data-close="assignment-dialog" aria-label="Close assignment form">×</button></div>
+      <input type="hidden" name="id">
+      <label>Assignment title<input name="title" required maxlength="90" placeholder="e.g. Research paper"></label>
+      <label>Subject<input name="subject" required maxlength="60" placeholder="e.g. English"></label>
+      <div class="form-row"><label>Due date<input name="date" type="date" required></label><label>Priority<select name="priority"><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select></label></div>
+      <label>Notes (optional)<textarea name="notes" rows="3" maxlength="300" placeholder="Add instructions or next steps"></textarea></label>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close="assignment-dialog">Cancel</button><button class="button" type="submit">Save assignment</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Enable JavaScript to use the planner, assignments, resources, and timer.</p></noscript>
+</body>
+</html>
